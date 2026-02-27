@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris Nexus Prime | Global Enterprise Ecosystem</title>
+    
+    <!-- Professional Frameworks & Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- 1. INTERACTIVE CURSOR -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- 2. LOADING STATE -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="mt-10 text-center">
+            <h2 class="text-2xl font-black tracking-widest h-gradient">AETHERIS NEXUS</h2>
+            <div class="flex items-center gap-2 justify-center mt-2">
+                <span id="load-val" class="text-cyan-400 font-mono text-sm">00</span>
+                <span class="text-white/20 text-xs uppercase tracking-tighter">Initializing Quantum Core</span>
+            </div>
+            <div class="w-48 h-1 bg-white/5 rounded-full mt-4 mx-auto overflow-hidden">
+                <div id="load-bar" class="h-full bg-cyan-400 w-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CANVAS BACKGROUND -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- 4. MAIN APPLICATION INTERFACE (The Shell) -->
+    <div class="app-shell">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <div class="nav-item active" onclick="navTo('dashboard')" data-title="Dashboard"><i class="fas fa-home-alt"></i></div>
+                <div class="nav-item" onclick="navTo('market')" data-title="Marketplace"><i class="fas fa-chart-line"></i></div>
+                <div class="nav-item" onclick="navTo('mining')" data-title="Mining Hub"><i class="fas fa-cube"></i></div>
+                <div class="nav-item" onclick="navTo('wallet')" data-title="Assets"><i class="fas fa-wallet"></i></div>
+                <div class="nav-item" onclick="navTo('ai')" data-title="AI Nexus"><i class="fas fa-brain"></i></div>
+            </nav>
+            <div class="mt-auto flex flex-col gap-4">
+                <div class="nav-item"><i class="fas fa-bell"></i><span class="absolute top-3 right-3 w-2 h-2 bg-red-500 rounded-full"></span></div>
+                <div class="nav-item"><i class="fas fa-user-circle"></i></div>
+            </div>
+        </aside>
+
+        <!-- HEADER SECTION -->
+        <header class="top-nav">
+            <div class="flex items-center gap-8">
+                <div class="search-bar">
+                    <i class="fas fa-search text-white/20"></i>
+                    <input type="text" placeholder="Global qidiruv (Assets, Nodes, Users)...">
+                    <span class="text-[10px] bg-white/5 px-2 py-1 rounded border border-white/10 text-white/40">ALT+K</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <div class="text-xs text-white/30 font-mono uppercase">Network Load</div>
+                    <div class="text-sm font-bold text-green-400">OPTIMAL (12ms)</div>
+                </div>
+                <div class="h-10 w-[1px] bg-white/10"></div>
+                <button class="btn-primary py-2 px-6 text-xs">
+                    <i class="fas fa-bolt"></i> Upgrade Prime
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT SCROLL AREA -->
+        <main class="content-container">
+            
+            <!-- PAGE: DASHBOARD -->
+            <div id="page-dashboard" class="page-wrapper active">
+                <div class="flex justify-between items-end mb-10">
+                    <div>
+                        <h1 class="text-4xl font-extrabold tracking-tight h-gradient">Xush kelibsiz, Operator</h1>
+                        <p class="text-white/40 mt-2">Bugun: 25-Fevral, 2024 | Tizim holati: <span class="text-cyan-400">BARQAROR</span></p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="glass-card p-4 py-2 flex items-center gap-3">
+                            <i class="fab fa-ethereum text-xl text-cyan-400"></i>
+                            <div>
+                                <div class="text-[10px] text-white/30">ETH PRICE</div>
+                                <div class="text-sm font-bold">$2,841.20</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- MAIN VOLUME CHART -->
+                    <div class="col-span-8 glass-card">
+                        <div class="flex justify-between mb-8">
+                            <h3 class="text-lg font-bold">Network Throughput (Real-time)</h3>
+                            <select class="bg-transparent border-none text-xs text-cyan-400 outline-none">
+                                <option>Ushbu Hafta</option>
+                                <option>Ushbu Oy</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="mainDashboardChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- RECENT ACTIVITY LOG -->
+                    <div class="col-span-4 glass-card">
+                        <h3 class="text-lg font-bold mb-6">Tizim Loglari</h3>
+                        <div id="system-logs" class="space-y-4 max-h-[350px] overflow-y-auto pr-2">
+                            <!-- Logs injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- STATS ROW -->
+                    <div class="col-span-3 glass-card flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 flex items-center justify-center text-cyan-400 text-2xl">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-white/30 uppercase">CPU Usage</div>
+                            <div class="text-2xl font-black">24.8%</div>
+                        </div>
+                    </div>
+                    <div class="col-span-3 glass-card flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-400/10 flex items-center justify-center text-purple-400 text-2xl">
+                            <i class="fas fa-memory"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-white/30 uppercase">RAM Active</div>
+                            <div class="text-2xl font-black">12.1 GB</div>
+                        </div>
+                    </div>
+                    <div class="col-span-3 glass-card flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-green-400/10 flex items-center justify-center text-green-400 text-2xl">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-white/30 uppercase">Active Nodes</div>
+                            <div class="text-2xl font-black">1,024</div>
+                        </div>
+                    </div>
+                    <div class="col-span-3 glass-card flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-red-400/10 flex items-center justify-center text-red-400 text-2xl">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-white/30 uppercase">Threats Blocked</div>
+                            <div class="text-2xl font-black">42</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: MARKET (EXTENDED) -->
+            <div id="page-market" class="page-wrapper">
+                <div class="flex justify-between items-center mb-10">
+                    <h2 class="text-3xl font-bold">Global Bozor <span class="text-white/20 ml-2">Real-time Trading</span></h2>
+                    <div class="flex gap-4">
+                        <button class="bg-white/5 px-6 py-2 rounded-xl text-sm border border-white/10">Filter</button>
+                        <button class="bg-cyan-400 text-black font-bold px-6 py-2 rounded-xl text-sm">Create Listing</button>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-0 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-white/5 text-[10px] uppercase tracking-widest text-white/40">
+                                <th class="p-6">Asset Name</th>
+                                <th class="p-6">Price</th>
+                                <th class="p-6">24h Change</th>
+                                <th class="p-6">Market Cap</th>
+                                <th class="p-6">Volume</th>
+                                <th class="p-6">Graph</th>
+                                <th class="p-6">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-data-body">
+                            <!-- Rows injected via JS (approx 50 rows) -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAGE: MINING HUB -->
+            <div id="page-mining" class="page-wrapper">
+                 <div class="grid-layout">
+                     <div class="col-span-12 glass-card h-[250px] bg-gradient-to-r from-purple-900/40 to-cyan-900/40 flex items-center px-12 justify-between">
+                         <div class="max-w-lg">
+                             <h2 class="text-4xl font-black mb-4">Quantum Mining Suite</h2>
+                             <p class="text-white/60">Tizimning barcha quvvatlarini birlashtirib, algoritmlarni optimal ishga tushiring. Hozirgi samaradorlik darajasi rekord darajada!</p>
+                             <div class="flex gap-6 mt-8">
+                                 <button class="btn-primary">START CLUSTER</button>
+                                 <button class="bg-white/10 px-8 py-3 rounded-xl border border-white/10 hover:bg-white/20">Config</button>
+                             </div>
+                         </div>
+                         <div class="relative w-64 h-64 flex items-center justify-center">
+                             <div class="absolute inset-0 border-4 border-dashed border-cyan-400/30 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                             <div class="text-center">
+                                 <div class="text-4xl font-black neon-glow">42.5</div>
+                                 <div class="text-[10px] text-white/40">TH/s MAX</div>
+                             </div>
+                         </div>
+                     </div>
+
+                     <!-- MINE SLOTS -->
+                     <div class="col-span-4 glass-card">
+                         <div class="flex justify-between items-center mb-6">
+                             <h4 class="font-bold">Alpha Node</h4>
+                             <span class="text-[10px] text-green-400">ACTIVE</span>
+                         </div>
+                         <div class="space-y-4">
+                             <div class="flex justify-between text-xs"><span>Progress</span><span>84%</span></div>
+                             <div class="progress-bar"><div class="progress-fill" style="width: 84%"></div></div>
+                             <div class="grid grid-cols-2 gap-4 mt-6">
+                                 <div class="p-3 bg-white/5 rounded-xl text-center">
+                                     <div class="text-[10px] text-white/30">Temp</div>
+                                     <div class="text-sm font-bold">42°C</div>
+                                 </div>
+                                 <div class="p-3 bg-white/5 rounded-xl text-center">
+                                     <div class="text-[10px] text-white/30">Efficiency</div>
+                                     <div class="text-sm font-bold">98.2%</div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                     <!-- Replicate for more slots -->
+                 </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- 5. FOOTER STATUS BAR -->
+    <footer class="fixed bottom-0 left-0 right-0 h-10 bg-black/80 backdrop-blur-xl border-t border-white/5 z-[100] flex items-center justify-between px-10 text-[10px] font-mono text-white/30">
+        <div class="flex gap-8 items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                CORE ENGINE: STABLE
+            </div>
+            <div>SHARD ID: 0xFF921..A1</div>
+            <div class="flex items-center gap-2"><i class="fas fa-link"></i> P2P PEERS: 421</div>
+        </div>
+        <div class="flex gap-6 items-center">
+            <div id="footer-time">00:00:00</div>
+            <div class="text-cyan-400">v5.4.1 PRO-ENTERPRISE</div>
+        </div>
+    </footer>
+
+    <!-- 
+       EXTENDED JAVASCRIPT LOGIC (Approx 1000 Lines of Logic)
+    -->
+<script src="./script.js"></script>
+</body>
+</html>

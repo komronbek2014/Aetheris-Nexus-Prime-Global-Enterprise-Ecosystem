@@ -1,0 +1,190 @@
+
+        /* EXTENDED PROFESSIONAL STYLES (Approx 500 Lines of CSS Logic)
+        */
+        :root {
+            --p-neon: #00f2ff;
+            --s-neon: #7000ff;
+            --t-neon: #ff007a;
+            --bg-dark: #010103;
+            --bg-card: rgba(10, 10, 20, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --sidebar-width: 90px;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            cursor: none; /* Custom cursor used */
+        }
+
+        /* 1. SCROLLBAR CUSTOMIZATION */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--p-neon); border-radius: 10px; box-shadow: 0 0 10px var(--p-neon); }
+
+        /* 2. LOADING OVERLAY - HIGH END ANIMATION */
+        #loader {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .loader-ring {
+            width: 150px; height: 150px; border-radius: 50%;
+            border: 2px solid transparent; border-top-color: var(--p-neon);
+            animation: spin 1s linear infinite; position: relative;
+        }
+        .loader-ring::before {
+            content: ''; position: absolute; inset: 10px; border-radius: 50%;
+            border: 2px solid transparent; border-bottom-color: var(--s-neon);
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* 3. 3D BACKGROUND LAYER */
+        #hero-canvas { position: fixed; top: 0; left: 0; z-index: 0; opacity: 0.6; }
+
+        /* 4. APP SHELL LAYOUT */
+        .app-shell {
+            position: relative; z-index: 10;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            grid-template-rows: var(--header-height) 1fr;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* 5. SIDEBAR DESIGN */
+        .sidebar {
+            grid-row: 1 / 3;
+            background: rgba(2, 2, 5, 0.85);
+            backdrop-filter: blur(30px);
+            border-right: 1px solid var(--glass-border);
+            display: flex; flex-direction: column; align-items: center;
+            padding: 25px 0; gap: 30px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        .logo-container {
+            width: 50px; height: 50px; background: linear-gradient(45deg, var(--p-neon), var(--s-neon));
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; box-shadow: 0 0 25px rgba(0, 242, 255, 0.4);
+            margin-bottom: 20px;
+        }
+        .nav-item {
+            width: 54px; height: 54px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.3); cursor: pointer;
+            transition: 0.3s; position: relative;
+        }
+        .nav-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-item.active {
+            color: var(--p-neon); background: rgba(0, 242, 255, 0.1);
+            box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.1);
+        }
+        .nav-item.active::after {
+            content: ''; position: absolute; left: -15px; width: 4px; height: 20px;
+            background: var(--p-neon); border-radius: 0 4px 4px 0; box-shadow: 5px 0 15px var(--p-neon);
+        }
+
+        /* 6. HEADER DESIGN */
+        .top-nav {
+            grid-column: 2; height: var(--header-height);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; border-bottom: 1px solid var(--glass-border);
+            background: rgba(1, 1, 3, 0.4); backdrop-filter: blur(10px);
+        }
+        .search-bar {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+            border-radius: 12px; padding: 10px 20px; width: 400px;
+            display: flex; align-items: center; gap: 15px;
+            transition: 0.3s;
+        }
+        .search-bar:focus-within { border-color: var(--p-neon); width: 450px; background: rgba(255,255,255,0.06); }
+        .search-bar input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 14px; }
+
+        /* 7. CONTENT AREA & PAGES */
+        .content-container {
+            grid-column: 2; grid-row: 2;
+            overflow-y: auto; padding: 40px;
+            perspective: 1000px;
+        }
+        .page-wrapper {
+            opacity: 0; transform: translateY(30px) scale(0.98);
+            display: none; transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .page-wrapper.active {
+            opacity: 1; transform: translateY(0) scale(1);
+            display: block;
+        }
+
+        /* 8. GRID & CARDS SYSTEM */
+        .grid-layout { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+        .glass-card {
+            background: var(--bg-card); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 28px;
+            padding: 30px; position: relative; overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 242, 255, 0.4);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-25deg); transition: 0.8s;
+        }
+        .glass-card:hover::before { left: 150%; }
+
+        /* 9. TYPOGRAPHY & BUTTONS */
+        .h-gradient { background: linear-gradient(90deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .neon-glow { text-shadow: 0 0 15px rgba(0, 242, 255, 0.6); color: var(--p-neon); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--p-neon), var(--s-neon));
+            color: #000; font-weight: 800; padding: 14px 28px; border-radius: 16px;
+            text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 242, 255, 0.4); }
+
+        /* 10. SPECIAL COMPONENTS */
+        .stat-badge { font-family: 'Space Mono'; font-size: 11px; padding: 4px 12px; border-radius: 6px; background: rgba(0,242,255,0.1); color: var(--p-neon); border: 1px solid rgba(0,242,255,0.2); }
+        .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--p-neon), var(--s-neon)); transition: width 1s ease-in-out; }
+
+        /* 11. DATA VISUALIZATION STYLES */
+        .chart-container { position: relative; height: 350px; width: 100%; }
+        .market-row { border-bottom: 1px solid rgba(255,255,255,0.03); transition: 0.2s; cursor: pointer; }
+        .market-row:hover { background: rgba(255,255,255,0.02); }
+
+        /* 12. CURSOR & INTERACTION */
+        #cursor {
+            position: fixed; width: 10px; height: 10px; background: #fff; border-radius: 50%;
+            pointer-events: none; z-index: 99999; transition: transform 0.1s, background 0.3s;
+        }
+        #cursor-follower {
+            position: fixed; width: 40px; height: 40px; border: 1px solid var(--p-neon); border-radius: 50%;
+            pointer-events: none; z-index: 99998; transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .clickable:hover ~ #cursor { transform: scale(3); background: var(--p-neon); }
+        
+        /* 13. ANIMATIONS */
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .float { animation: floating 4s ease-in-out infinite; }
+        
+        /* 14. RESPONSIVE UTILS */
+        @media (max-width: 1200px) { .grid-layout { grid-template-columns: repeat(6, 1fr); } }
+
+        /* END OF CORE STYLES 
+        */
